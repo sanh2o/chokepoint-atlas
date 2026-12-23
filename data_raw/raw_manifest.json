@@ -1,0 +1,118 @@
+{
+  "fetched_at": "2026-12-23T01:16:08.948451+00:00",
+  "sources": [
+    {
+      "id": "portwatch_chokepoints",
+      "file": "data_raw/portwatch_chokepoints.json",
+      "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0/query",
+      "license": "IMF PortWatch Open Data (CC BY 4.0 / IMF Terms)",
+      "rows": 28,
+      "truth_tag": "MEASURED",
+      "sha256": "f0244ca098fb71445de859be5faf314e5fdb5958569e3592b255c46706767c8a",
+      "bytes": 21290
+    },
+    {
+      "id": "portwatch_daily_chokepoints",
+      "file": "data_raw/portwatch_daily_chokepoints.parquet",
+      "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query",
+      "license": "IMF PortWatch Open Data (AIS-derived estimates)",
+      "rows": 81508,
+      "expected_rows": 81508,
+      "date_min": "2019-01-01",
+      "date_max": "2026-12-20",
+      "truth_tag": "MEASURED",
+      "sha256": "c8c06d34e9373273a8d1bf2a0e6d2cf13dd6271827ce090e9f62dd248168112d",
+      "bytes": 3059612
+    },
+    {
+      "id": "portwatch_ports",
+      "file": "data_raw/portwatch_ports.parquet",
+      "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0/query",
+      "license": "IMF PortWatch Open Data",
+      "rows": 2071,
+      "expected_rows": 2071,
+      "truth_tag": "MEASURED",
+      "sha256": "2010ad998663c57b18303ae9b9d439088c55cbd4da9f5658042c46d30f1f3539",
+      "bytes": 191520
+    },
+    {
+      "id": "bts_border_freight",
+      "file": "data_raw/bts_border_freight_2019_2026.parquet",
+      "url": "https://data.transportation.gov/resource/keg4-3bc2.json (via read-only local BTS/FRED freight slice/us_bts_border_freight.parquet)",
+      "license": "US DOT Bureau of Transportation Statistics (Public Domain)",
+      "rows": 11914,
+      "date_min": "2019-01-01",
+      "date_max": "2026-10-01",
+      "truth_tag": "MEASURED",
+      "sha256": "9caf198b35f45e7dd61f4c0c7caea7d52d28a251d0c49cc71a88a52695cb5923",
+      "bytes": 115637
+    },
+    {
+      "id": "pegelonline_rhine_kaub",
+      "file": "data_raw/pegelonline_rhine_kaub.json",
+      "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB.json?includeTimeseries=true&includeCurrentMeasurement=true",
+      "license": "WSV Germany PEGELONLINE (dl-de/by-2-0)",
+      "rows": 2880,
+      "truth_tag": "MEASURED",
+      "sha256": "bf508eeb2d164e29c3c76846815187a329e3dc9bdbf794b4be729d4c803a114f",
+      "bytes": 236700
+    },
+    {
+      "id": "usgs_mississippi_memphis",
+      "file": "data_raw/usgs_mississippi_memphis.parquet",
+      "url": "https://waterservices.usgs.gov/nwis/dv/?sites=07032000,07022000&parameterCd=00060,00065",
+      "license": "US Geological Survey NWIS (Public Domain)",
+      "rows": 2913,
+      "date_min": "2019-01-01",
+      "date_max": "2026-12-22",
+      "truth_tag": "MEASURED",
+      "sha256": "f02f9e9d57458458e0a1107639b45d1ff9060b2a972125d5fa0a046637ca09ee",
+      "bytes": 25137
+    },
+    {
+      "id": "fred_freight_indices",
+      "file": "data_raw/fred_freight_indices.parquet",
+      "url": "https://fred.stlouisfed.org/series/PCU483111483111 (via read-only local BTS/FRED freight slice/us_bts_fred_freight_indices.parquet)",
+      "license": "US BTS / BLS / FRED Public Data",
+      "rows": 631,
+      "date_min": "2018-01",
+      "date_max": "2026-11",
+      "truth_tag": "MEASURED",
+      "sha256": "3dffc97bfab18f85483f43ba5a28cb4ff9334181f8d3f7c39efba0a94d75b8dc",
+      "bytes": 9608
+    },
+    {
+      "id": "open_meteo_climate",
+      "file": "data_raw/open_meteo_chokepoints_daily.parquet",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "license": "Open-Meteo / Copernicus ERA5 (CC BY 4.0)",
+      "rows": 31966,
+      "date_min": "2019-01-01",
+      "date_max": "2026-12-15",
+      "truth_tag": "MEASURED",
+      "sha256": "c011dfbdd0926e2594625323a2a50b4de927e9b977b96bcf32231f3a904d8fe3",
+      "bytes": 161428
+    },
+    {
+      "id": "world_bank_maritime_trade",
+      "file": "data_raw/world_bank_maritime_trade.parquet",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/...",
+      "license": "World Bank Open Data (CC BY 4.0)",
+      "rows": 6182,
+      "truth_tag": "MEASURED",
+      "sha256": "fbb9c0839aa63c7e47ad330c8ad6165ee822f3ef64185527e6d77d210ea0ef5f",
+      "bytes": 60420
+    },
+    {
+      "id": "natural_earth_110m_land",
+      "file": "data_raw/ne_110m_land.geojson",
+      "web_file": "web/data/world_land.json",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+      "license": "Natural Earth (Public Domain)",
+      "rows": 127,
+      "truth_tag": "MEASURED",
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "bytes": 138160
+    }
+  ]
+}

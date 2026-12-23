@@ -1,0 +1,308 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{float}
+
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{crimson}{HTML}{BE123C}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{muted}{HTML}{475569}
+
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+
+\title{\textbf{ChokepointAtlas: Empirical Audit of Global Physical Supply-Chain Chokepoints, Hydro-Climate Stress, and Cascade Physics}}
+\author{ChokepointAtlas Observatory $\cdot$ \texttt{sanh2o} Research Series \\ \small Owner-Only Technical Monograph $\cdot$ Seed \texttt{20261223}}
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Global physical trade relies on a narrow set of maritime straits, canals, inland waterways, seaports, and land-border crossings. Using \textbf{81,508 daily AIS-derived transit observations} from IMF PortWatch (2019-01-01 to 2026-12-20) across all 28 global maritime chokepoints, static import/export shares for 2,071 seaports in 180 economies, monthly US Bureau of Transportation Statistics (BTS) truck and rail crossings across North America (2019--2026), live WSV Germany PEGELONLINE Rhine gauge telemetry, and daily Open-Meteo ERA5 hydro-climate reanalysis, we conduct five reproducible empirical experiments paired with first-principles transport physics. First, maritime capacity exhibits pronounced structural concentration (chokepoint HHI $= 664.8$, Top-3 share $= 31.9\%$), while 103 of 180 economies receive $\ge 70\%$ of national maritime imports through a single port. Second, the post-November 2023 Red Sea crisis provides a clean natural experiment: Bab el-Mandeb daily transits fell \textbf{-53.6\%} (containers \textbf{-68.3\%}, tankers -52.1\%), Suez fell \textbf{-43.1\%}, and Cape of Good Hope surged \textbf{+91.2\%}---an empirical transit absorption ratio of 111.3\% (containers: 107.4\%, exceeding 100\% due to background growth and overlapping non-Suez Cape traffic). Under Admiralty cube-law propulsion physics ($P \propto v^3$), rerouting the measured container drawdown adds +16.0 roundtrip days at 18 knots, absorbing 24.6\% of effective loop fleet capacity and adding 12.65 Mt CO$_2$/yr. Third, rolling Panama Gatun Lake rainfall anomalies positively predict daily Panama Canal transits (180d $r = +0.110$, $p_{\text{NW}} = 0.031$; 365d $r = +0.163$, $p_{\text{NW}}$ $= 0.0540$) as the 2023--24 El Ni\~{n}o cut transits 31.0\%, while the open-ocean Malacca control is cleanly null ($r = -0.039$, $p_{\text{NW}} = 0.655$) and Gibraltar shows a confounding correlation ($r = +0.158$, $p_{\text{NW}} = 0.0013$), demonstrating why negative controls are indispensable. Fourth, North American truck freight concentrates heavily at Laredo (38.4\% of US--Mexico trucks, border HHI $= 1,939$), where deterministic fluid-queue spillback models quantify compounding truck queues under multi-hour closures. Every parameter is tagged \textsc{measured}, \textsc{estimated}, \textsc{assumed}, or \textsc{missing\_ideal}. \emph{Research and methodological observatory only; not operational routing, navigation, or commercial advice.}
+\end{abstract}
+
+\section{Introduction and Epistemic Architecture}
+Supply-chain risk commentary routinely conflates three distinct failure mechanisms: (i) \emph{geopolitical interruption with a maritime bypass} (e.g., Red Sea $\to$ Cape of Good Hope), (ii) \emph{hydro-climatic capacity rationing} (e.g., Panama Canal lock water budgets, Rhine low-water barge draft limits, Arctic sea ice), and (iii) \emph{unsubstitutable physical single points of failure} (e.g., Strait of Hormuz, Bosporus, single-bridge land borders).
+
+To separate empirical reality from narrative folklore, \texttt{ChokepointAtlas} enforces a strict four-layer one-way DAG (\textsc{Layer 0} physical spine $\to$ \textsc{Layer 1} SHA-256-locked reality and hydro-climate ledger $\to$ \textsc{Layer 2} deterministic physics and HAC econometrics $\to$ \textsc{Layer 3} monograph, interactive observatory, and short-equivalent brief) under a mandatory epistemic triad:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\textsc{measured}:} Official public telemetry locked with SHA-256 hashes (IMF PortWatch, US BTS, WSV PEGELONLINE, Open-Meteo ERA5, World Bank WDI).
+  \item \textbf{\textsc{estimated}:} Reproducible statistical fits, bootstrap 95\% confidence intervals, HHI/Shannon indices, and Newey--West HAC lag elasticities.
+  \item \textbf{\textsc{assumed}:} Explicit physical scenario parameters (cruising speed, loop length, bunker price, spare border lane capacity).
+  \item \textbf{\textsc{missing\_ideal}:} Material unobserved variables absent from open public feeds (vessel-level HS-6 manifests, private freight contracts, war-risk insurance premiums, shipper safety-stock days).
+\end{itemize}
+
+\section{Experiment 1: Global Concentration and Multi-Modal Asymmetry}
+Table~\ref{tab:cp} summarizes the top 12 global maritime chokepoints from the complete 81,508-row IMF PortWatch daily archive (2019-01-01 to 2026-12-20). Global throughput is concentrated across a small core: the 28-chokepoint capacity HHI is 664.8 (effective count $\exp(H') = 18.0$), with Top-3 share 31.9\% and Top-5 share 45.9\%.
+
+Across all 2,071 global seaports spanning 180 economies, global vessel-call concentration yields HHI $= 38.3$ ($\exp(H') = 628$). Critically, national exposure is starkly asymmetric: 103 economies receive at least 70\% of maritime imports through their single largest port (median Top-1 share: 79.5\%). Even among multi-port economies ($\ge 3$ tracked ports, $n = 112$), 63 rely on one port for $\ge 50\%$ of imports and 39 exceed 70\%.
+
+\begin{table}[H]
+\centering
+\caption{Top 12 global maritime chokepoints by annualized AIS cargo capacity (2019-01-01--2026-12-20).}
+\label{tab:cp}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Chokepoint & Cap. (Mt/yr) & Transits/yr & Cont. & Tanker & Bulk & Recent vs. Pre \\
+\midrule
+Malacca Strait & 2,775.7 & 73,038 & 25.5\% & 37.7\% & 25.9\% & +24.0\% \\
+Bohai Strait & 2,062.3 & 63,942 & 12.1\% & 20.7\% & 54.6\% & +17.2\% \\
+Taiwan Strait & 2,029.8 & 88,634 & 35.4\% & 22.8\% & 26.9\% & +9.9\% \\
+Luzon Strait & 1,616.0 & 26,429 & 9.9\% & 34.3\% & 45.7\% & +28.0\% \\
+Cape of Good Hope & 1,395.0 & 23,014 & 16.9\% & 21.7\% & 53.4\% & +89.9\% \\
+Gibraltar Strait & 1,284.7 & 47,992 & 24.3\% & 32.7\% & 21.8\% & +3.4\% \\
+Dover Strait & 1,183.5 & 60,889 & 20.6\% & 34.7\% & 13.6\% & +13.9\% \\
+Strait of Hormuz & 1,084.1 & 27,549 & 16.5\% & 59.7\% & 16.6\% & -80.8\% \\
+Korea Strait & 1,082.5 & 82,953 & 24.9\% & 27.6\% & 18.1\% & +8.9\% \\
+Makassar Strait & 1,027.2 & 19,061 & 3.8\% & 10.1\% & 81.3\% & +17.4\% \\
+Lombok Strait & 948.4 & 13,102 & 0.6\% & 20.5\% & 73.5\% & +27.5\% \\
+Mindoro Strait & 862.4 & 16,609 & 3.9\% & 8.2\% & 80.9\% & +20.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_global_chokepoint_concentration.pdf}
+\caption{Global maritime chokepoint throughput by vessel class (Panel A) and single-port national maritime import concentration across 2,071 IMF PortWatch seaports (Panel B).}
+\label{fig:conc}
+\end{figure}
+
+\section{Experiment 2: The Red Sea Natural Experiment and Cube-Law Penalties}
+Comparing post-escalation operations (2024-01-01 to 2026-12-20) against a stable pre-crisis baseline (2022-01-01 to 2023-10-31) reveals massive vessel-class heterogeneity (Table~\ref{tab:redsea}). Total transits fell -53.6\% at Bab el-Mandeb and -43.1\% at the Suez Canal, while surging +91.2\% around the Cape of Good Hope. Container ships rerouted far more sharply (-68.3\% at Bab el-Mandeb) than tankers (-52.1\%) or dry bulk, consistent with liner schedule exposure and higher cargo value-to-insurance ratios. An absorption ratio slightly above 100\% (111.3\% total, 107.4\% containers) reflects baseline global trade expansion and overlapping non-Suez Southern Ocean traffic alongside Red Sea diversions. By contrast, the six-day March 2021 \emph{Ever Given} blockage dropped Suez daily transits from a 56.54 baseline to a mean of 16.43 (minimum 2/day)---an acute spike rather than a persistent structural rerouting.
+
+\begin{table}[H]
+\centering
+\caption{Red Sea natural experiment: percent change (2024-01-01 to 2026-12-20 vs. 2022-01-01 to 2023-10-31) with 2,000-draw percentile bootstrap 95\% CIs and Bab el-Mandeb $\to$ Cape transit absorption ratio.}
+\label{tab:redsea}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Vessel Class & Bab el-Mandeb $\Delta\%$ [95\% CI] & Suez $\Delta\%$ & Cape $\Delta\%$ & Absorption Ratio \\
+\midrule
+All Vessels & -53.6\% [-54.3, -52.8] & -43.1\% & +91.2\% & 111.3\% \\
+Containers & -68.3\% [-69.3, -67.4] & -51.5\% & +246.6\% & 107.4\% \\
+Tankers & -52.1\% [-53.3, -50.8] & -35.1\% & +93.5\% & 69.9\% \\
+Dry Bulk & -45.8\% [-47.4, -44.3] & -42.8\% & +52.8\% & 173.2\% \\
+RoRo Vehicles & -78.5\% [-80.2, -76.7] & -73.6\% & +278.0\% & 88.2\% \\
+Cargo Capacity (DWT) & -63.3\% [-64.1, -62.4] & -54.5\% & +89.3\% & 126.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Admiralty Cube-Law Propulsion Physics}
+When a vessel diverts an extra $\Delta d$ nautical miles at cruising speed $v$ relative to reference speed $v_0$ and daily fuel burn $F_0$, propulsion power scales cubically ($P \propto v^3$) and voyage fuel scales as distance times speed squared:
+\begin{equation}
+F_{\text{daily}}(v) = F_0 \left(\frac{v}{v_0}\right)^3, \qquad
+E_{\text{voyage}}(d,v) = \frac{d}{24v} F_{\text{daily}}(v) = \frac{d F_0}{24 v_0^3} v^2.
+\end{equation}
+Crucially, attempting to preserve the original schedule by accelerating from $v$ to $v (1 + \Delta d/d)$ multiplies voyage fuel burn by $(1 + \Delta d/d)^3$. Table~\ref{tab:cubelaw} evaluates the measured container diversion rate (4,623 one-way voyages/yr) on an Asia--Europe baseline ($d = 10{,}050$ nm, $\Delta d = 3{,}450$ nm, loop $= 65$ d, VLSFO $= \$600$/t, $3.114\text{ t CO}_2/\text{t fuel}$).
+
+\begin{table}[H]
+\centering
+\caption{Admiralty cube-law tradeoff across cruising speeds for diverted Asia--Europe container loops.}
+\label{tab:cubelaw}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Speed (kn) & Extra RT (d) & Fleet Absorbed & Extra Fuel/OW (t) & Annual Extra CO$_2$ (Mt) & Fuel $\Delta$/FEU \\
+\midrule
+14.0 & +20.5 & 31.6\% & 531 & 7.65 & \$49 \\
+15.0 & +19.2 & 29.5\% & 610 & 8.78 & \$56 \\
+16.0 & +18.0 & 27.6\% & 694 & 9.99 & \$64 \\
+17.0 & +16.9 & 26.0\% & 784 & 11.28 & \$72 \\
+18.0 & +16.0 & 24.6\% & 878 & 12.65 & \$81 \\
+19.0 & +15.1 & 23.3\% & 979 & 14.09 & \$90 \\
+20.0 & +14.4 & 22.1\% & 1,084 & 15.61 & \$100 \\
+21.0 & +13.7 & 21.1\% & 1,196 & 17.21 & \$110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_red_sea_cape_rerouting.pdf}
+\caption{Monthly mean daily vessel transits at Suez, Bab el-Mandeb, and Cape of Good Hope (Panel A) and the Admiralty cube-law tradeoff between cruising speed, annual CO$_2$ penalty, and loop fleet absorption (Panel B).}
+\label{fig:redsea}
+\end{figure}
+
+\section{Experiment 3: Hydro-Climate Stress and Negative Controls}
+Linking daily Open-Meteo ERA5 rainfall, temperature, and wind-gust records (2019--2026) directly to PortWatch daily transits cleanly distinguishes hydro-climate-gated corridors from open-ocean straits (Table~\ref{tab:clim}). To account for strong serial autocorrelation, all OLS standard errors use a 30-day Bartlett Newey--West HAC estimator.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Panama Canal drought:} Rolling cumulative rainfall anomalies at Gatun Lake positively predict daily transits at longer storage horizons (180d $r = +0.110$, $p_{\text{NW}} = 0.031$; 365d $r = +0.163$, $p_{\text{NW}}$ $= 0.0540$). During the peak El Ni\~{n}o slot-cut phase (Nov 2023--May 2024), daily transits fell \textbf{-31.0\%} (32.4 $\to$ 22.4/day) and capacity fell \textbf{-32.3\%} relative to 2019--2022.
+  \item \textbf{Arctic freeze-thaw (Bering Strait):} Daily air temperature explains seasonal opening ($r = +0.212$, $p_{\text{NW}}$ $= 0.0008$); days with $T \ge 0^\circ\text{C}$ average \textbf{2.41$\times$} the transits of freezing days.
+  \item \textbf{Open-ocean negative controls (null vs. confounded):} Cumulative 180-day rainfall anomalies show no relationship at Malacca ($r = -0.039$, $p_{\text{NW}} = 0.655$), as physically expected. Strikingly, Gibraltar yields a positive correlation ($r = +0.158$, $p_{\text{NW}} = 0.0013$, $R^2 = 0.025$)---an instructive confounding artifact likely reflecting regional seasonality and post-Red-Sea traffic shifts coinciding with Iberian rainfall variation. Reporting this control explicitly prevents over-interpreting raw bivariate time-series correlations.
+  \item \textbf{Rhine Kaub inland waterway benchmark:} At data-fetch time, WSV Germany PEGELONLINE reported Kaub (km 546.23) at \textbf{150 cm} (30-day range 74--242 cm), corresponding to an estimated \textbf{82.2\%} barge payload factor. Under the nonlinear draft--load cliff, drops to 40 cm or 25 cm gauge slash payload below 35\% and 30\%, respectively, requiring $>3\times$ as many barges per reference cargo.
+  \item \textbf{Southern Ocean diversion weather hazard:} Ships rerouted around the Cape of Good Hope encounter \textbf{91.5 gale days/yr} with gusts $\ge 60$ km/h versus 39.4 at Bab el-Mandeb.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Newey--West HAC regressions (max lag = 30 d) of daily vessel transits on hydro-climate forcing vs. open-ocean negative controls.}
+\label{tab:clim}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Series / Forcing & $n$ & Slope & SE$_{\text{NW}}$ & $p_{\text{NW}}$ & $r$ & $R^2$ \\
+\midrule
+Panama (30d rain z) & 2,892 & -0.100 & 0.409 & 0.8076 & -0.019 & 0.000 \\
+Panama (90d rain z) & 2,862 & +0.204 & 0.325 & 0.5307 & +0.038 & 0.002 \\
+Panama (180d rain z) & 2,817 & +0.587 & 0.273 & 0.0313 & +0.110 & 0.012 \\
+Panama (365d rain z) & 2,725 & +0.882 & 0.458 & 0.0540 & +0.163 & 0.026 \\
+Bering Strait (temp, $^{\circ}$C) & 2,906 & +0.031 & 0.009 & 0.0008 & +0.212 & 0.045 \\
+Malacca [CTRL] (180d rain z) & 2,817 & -1.305 & 2.923 & 0.6553 & -0.039 & 0.002 \\
+Gibraltar [CTRL] (180d rain z) & 2,817 & +2.637 & 0.817 & 0.0013 & +0.158 & 0.025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_climate_panama_and_controls.pdf}
+\caption{Panama Canal daily transits against 180-day Gatun Lake rainfall anomaly (Panel A) and cross-chokepoint correlation comparison including Bering thaw and open-ocean negative controls (Panel B).}
+\label{fig:clim}
+\end{figure}
+
+\subsection{Confounding Decomposition and North American Inland Waterways}
+To test whether Gibraltar's positive bivariate correlation ($r = +0.158$) reflects seasonal cycle or overlapping post-Red-Sea traffic shifts rather than rainfall physics, Table~\ref{tab:decomp} estimates three nested Newey--West HAC models (max lag $= 30$ d): bivariate (\textsc{M1}), adding 11 calendar-month fixed effects (\textsc{M2}), and adding a post-November 15, 2023 Red Sea regime indicator (\textsc{M3}). Panama's drought slope strengthens dramatically under controls ($+0.59 \to +2.92$, $p_{\text{NW}} < 10^{-4}$), Malacca remains solidly null across all models, and Gibraltar retains a positive residual slope even after both month FE and Red Sea controls ($+4.01$, $p_{\text{NW}} = 0.0029$)---pointing to slower multi-year macro/agricultural co-movement rather than simple seasonality or the 2023 step change. Beyond the Rhine Kaub benchmark, USGS daily gauging on the Mississippi River (Thebes, IL \texttt{07022000} and Memphis, TN \texttt{07032000}, 2019-01-01--2026-12-22) records a historic low of \textbf{4.45 ft} on 2026-01-23 (22 days $<5$ ft; Memphis low \textbf{128.0k cfs} on 2023-10-17), while ERA5 records \textbf{91.8 freezing days/yr} ($T<0^\circ$C) at the St.~Lawrence Seaway (Cornwall).
+
+\begin{table}[H]
+\centering
+\caption{Nested Newey--West HAC confounding decomposition: rain-anomaly slope $\beta$ ($p_{\text{NW}}$ in parentheses) across \textsc{M1} raw, \textsc{M2} month FE, and \textsc{M3} month FE + Red Sea regime dummy.}
+\label{tab:decomp}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Chokepoint / Lag & M1 Raw $\beta$ ($p$) & M2 +Month FE $\beta$ ($p$) & M3 +Red Sea $\beta$ ($p$) & M3 $R^2$ \\
+\midrule
+Panama (180d rain z) & +0.59 (0.0313) & +1.41 (0.0175) & +2.92 ($<10^{-4}$) & 0.147 \\
+Panama (365d rain z) & +0.88 (0.0540) & +0.92 (0.0549) & +1.47 (0.0009) & 0.162 \\
+Malacca [CTRL] (180d) & -1.31 (0.6553) & -2.82 (0.4066) & -0.61 (0.7085) & 0.408 \\
+Gibraltar [CTRL] (180d) & +2.64 (0.0013) & +4.07 (0.0009) & +4.01 (0.0029) & 0.040 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiment 4: North American Land Borders and Closure Spillback}
+US BTS monthly border crossing records (2019--2026) confirm extreme land-border concentration: Laredo alone carries \textbf{38.4\%} of all US--Mexico truck crossings (7,515 trucks/day; border HHI $= 1,939$, effective ports $= 8.4$), while US--Canada freight shows HHI $= 1,297$ led by Detroit/Ambassador Bridge (25.6\%). Observed monthly anomalies capture major shocks directly: Detroit fell \textbf{-50.0\%} in April 2020 (COVID) and \textbf{-27.4\%} in February 2022 (Ambassador Bridge blockade) versus peer months. Because monthly aggregates still mask hourly queue dynamics, we pair the empirical records with a deterministic fluid-queue spillback solver (Table~\ref{tab:spill}). For a closure of duration $T_c$ with arrival rate $\lambda$ and reopening service capacity $\mu > \lambda$, peak queue is $Q_{\max} = \lambda T_c$ and recovery duration is $T_r = Q_{\max}/(\mu - \lambda)$.
+
+\begin{table}[H]
+\centering
+\caption{Deterministic fluid-queue spillback estimates across four North American border archetypes (24 m truck spacing, \$125k assumed cargo/truck).}
+\label{tab:spill}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Crossing Archetype & $\lambda$ (t/h) & $\mu$ (t/h) & Lanes & 12h Queue & 12h Recov. & 48h Queue & 48h Cargo \\
+\midrule
+Laredo (US–MX) & 420 & 540 & 4 & 30.2 km & 42.0 h & 121.0 km & \$2520M \\
+Detroit / Ambassador (US–CA) & 310 & 395 & 3 & 29.8 km & 43.8 h & 119.0 km & \$1860M \\
+Buffalo–Niagara (US–CA) & 170 & 225 & 2 & 24.5 km & 37.1 h & 97.9 km & \$1020M \\
+Blaine (US–CA) & 85 & 120 & 2 & 12.2 km & 29.1 h & 49.0 km & \$510M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiment 5: Substitutability vs. Fragility Taxonomy}
+Combining normalized log cargo scale ($0$--$100$) with a transparent composite fragility score (40\% detour/no-bypass penalty, 35\% observed shock drawdown and daily volatility, 25\% vessel-class concentration and climate gating) classifies all 28 maritime chokepoints cleanly without opaque weights (Table~\ref{tab:tax} and Figure~\ref{fig:tax}).
+
+\begin{table}[H]
+\centering
+\caption{Top 12 maritime chokepoints ranked by composite empirical fragility score.}
+\label{tab:tax}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Chokepoint & Cap. (Mt/yr) & Detour / Bypass & Scale & Fragility & Regime \\
+\midrule
+Kerch Strait & 22 & No bypass & 23.2 & 85.8 & critical shock \\
+Strait of Hormuz & 1,084 & No bypass & 85.1 & 84.2 & single point failure \\
+Bering Strait & 5 & +3,800 nm & 0.0 & 68.8 & climate sensitive \\
+Bab el-Mandeb Strait & 802 & +3,450 nm & 80.3 & 62.0 & single point failure \\
+Bosporus Strait & 421 & No bypass & 70.0 & 59.0 & single point failure \\
+Suez Canal & 826 & +3,450 nm & 80.7 & 54.8 & critical shock \\
+Panama Canal & 314 & +4,500 nm & 65.4 & 52.7 & climate sensitive \\
+Bohai Strait & 2,062 & No bypass & 95.3 & 50.6 & resilient or reroutable \\
+Gibraltar Strait & 1,285 & No bypass & 87.8 & 45.7 & resilient or reroutable \\
+Torres Strait & 69 & +1,600 nm & 41.2 & 29.7 & resilient or reroutable \\
+Magellan Strait & 45 & +350 nm & 34.6 & 27.7 & detour beneficiary \\
+Mindoro Strait & 862 & +350 nm & 81.4 & 26.4 & detour beneficiary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_land_borders_and_fragility_matrix.pdf}
+\caption{Deterministic North American border closure spillback curves (Panel A) and the two-axis global maritime substitutability vs. fragility matrix across all 28 chokepoints (Panel B).}
+\label{fig:tax}
+\end{figure}
+
+\section{Experiment 6: Macro Freight Price Pass-Through (FRED vs. PortWatch)}
+Linking official monthly US macro freight indices (FRED, 2019--2026) to PortWatch's Cape diversion share ($\text{Cape}/(\text{Cape}+\text{Suez})$) tests whether physical maritime detours transmit into realized deep-sea shipping prices versus domestic road/rail indices (Table~\ref{tab:macro} and Figure~\ref{fig:macro}). US Deep Sea Freight PPI (\texttt{PCU483111483111}) averaged 309.5 in 2019, 426.2 in 2023, and \textbf{441.6} across 2024--2026 (\textbf{+3.6\%} vs. 2023; \textbf{+42.7\%} vs. 2019), peaking at \textbf{587.7} in 2026-11. Crucially, in the post-COVID window (2022-10-01 to 2026-11-01), the bivariate Newey--West HAC regression of Deep Sea PPI on Cape diversion share is \emph{statistically indistinguishable from zero} ($\beta = +0.195$, $p_{\text{NW}}$ $= 0.7587$, $R^2 = 0.003$), indicating that contract-lagged producer price indices do not move instantaneously with daily AIS detour shares.
+
+\begin{table}[H]
+\centering
+\caption{US FRED macro freight price and modal volume regimes (2019 baseline, 2023 pre-Red-Sea, 2024--2026 crisis).}
+\label{tab:macro}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Indicator (FRED ID) & 2019 & 2023 Pre & 2024--26 & vs. 2023 & vs. 2019 \\
+\midrule
+Deep Sea Freight PPI (\texttt{PCU483111483111}) & 309.5 & 426.2 & 441.6 & +3.6\% & +42.7\% \\
+BTS Freight TSI (\texttt{TSIFRGHT}) & 137.3 & 137.5 & 137.2 & -0.3\% & -0.1\% \\
+US Truck Tonnage Index (\texttt{TRUCKD11}) & 117.3 & 114.8 & 113.8 & -0.9\% & -3.0\% \\
+US Rail Intermodal (\texttt{RAILFRTINTERMODAL}) & 1136778.2 & 1051684.8 & 1182715.2 & +12.5\% & +4.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_macro_passthrough_and_mississippi.pdf}
+\caption{US Deep Sea Freight PPI vs. PortWatch Cape diversion share (Panel A) and official USGS daily gage height on the Mississippi River at Thebes, IL (\texttt{07022000}) with low-water thresholds (Panel B).}
+\label{fig:macro}
+\end{figure}
+
+\section{Limitations, Data Scarcity, and Reproducibility}
+Four material open-data blind spots (\textsc{missing\_ideal}) bound interpretation:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{No vessel-level HS-6 manifests:} PortWatch records ship counts, vessel types, and estimated DWT capacity---not exact cargo value or commodity substitution within containers.
+  \item \textbf{No open queue-wait or lock-auction series:} Anchor wait times, slot auction fees, and monthly-to-hourly border delays are unobserved in bulk public feeds.
+  \item \textbf{Proprietary freight rates and insurance:} Spot rates (SCFI, Baltic Dry), low-water Rhine surcharges, and war-risk premiums are excluded.
+  \item \textbf{Unobserved inventory buffers:} Consignee safety stocks and strategic reserves govern whether a physical bottleneck propagates into a retail or factory stockout.
+\end{enumerate}
+All raw inputs, hashes, and verification artifacts are locked in \texttt{SOURCES.lock.yaml} and \texttt{paper/SHA256SUMS.txt}, and all deterministic engine and parity tests pass in \texttt{tests/}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ref1} Sánchez, Ricardo J; Hoffmann, Jan; Micco, Alejandro; Pizzolitto, Georgina V; Sgut, Martín; Wilmsmeier, Gordon (2003). \textit{Port Efficiency and International Trade: Port Efficiency as a Determinant of Maritime Transport Costs}. Maritime Economics \& Logistics. DOI: \texttt{10.1057/palgrave.mel.9100073}.
+\bibitem{ref2} Notteboom, Theo E. (2006). \textit{Traffic inequality in seaport systems revisited}. Journal of Transport Geography. DOI: \texttt{10.1016/j.jtrangeo.2004.12.003}.
+\bibitem{ref3} Cerdeiro, Diego; Komaromi, Andras; Liu, Yang; Saeed, Mamoon (2020). \textit{World Seaborne Trade in Real Time: A Proof of Concept for Building AIS-based Nowcasts from Scratch}. IMF Working Papers. DOI: \texttt{10.5089/9781513544106.001}.
+\bibitem{ref4} Wang, Mariner (2017). \textit{The role of Panama Canal in global shipping}. Maritime Business Review. DOI: \texttt{10.1108/mabr-07-2017-0014}.
+\bibitem{ref5} Ng, Adolf K. Y. (2012). \textit{Container Liner Shipping, Port Development and Competition}. Maritime Logistics. DOI: \texttt{10.1108/9781780523415-002}.
+\bibitem{ref6} Kormych, Borys; Averochkina, Tetiana (2023). \textit{Black Sea Grain Initiative is Dead, Long Live the New Trade Corridor}. Lex Portus. DOI: \texttt{10.26886/2524-101x.9.4.2023.1}.
+\bibitem{ref7} Corbett, James J.; Wang, Haifeng; Winebrake, James J. (2009). \textit{The effectiveness and costs of speed reductions on emissions from international shipping}. Transportation Research Part D: Transport and Environment. DOI: \texttt{10.1016/j.trd.2009.08.005}.
+\bibitem{ref8} Ronen, David (1982). \textit{The Effect of Oil Price on the Optimal Speed of Ships}. Journal of the Operational Research Society. DOI: \texttt{10.1057/jors.1982.215}.
+\bibitem{ref9} Pelić, Vladimir; Bukovac, Ozren; Radonja, Radoslav; Degiuli, Nastia (2023). \textit{The Impact of Slow Steaming on Fuel Consumption and CO2 Emissions of a Container Ship}. Journal of Marine Science and Engineering. DOI: \texttt{10.3390/jmse11030675}.
+\bibitem{ref10} Jonkeren, Olaf; Rietveld, Piet; van Ommeren, Jos (2007). \textit{Climate Change and Inland Waterway Transport: Welfare Effects of Low Water Levels on the river Rhine}. Journal of Transport Economics and Policy. DOI: \texttt{10.3828/jtep.2007.41.3.387}.
+\bibitem{ref11} Ndehedehe, Christopher (2023). \textit{Hydro-Climatic Extremes: Climate Change and Human Influence}. Springer Climate. DOI: \texttt{10.1007/978-3-031-37727-3\_2}.
+\bibitem{ref12} Liu, Xiaowei; de Jong, Carmen (2024). \textit{Low-Flow Similarities between the Transboundary Lauter River and Rhine River at Maxau from 1956 to 2022 (France/Germany)}. Water. DOI: \texttt{10.3390/w16111584}.
+\bibitem{ref13} Newell, G.F. (1993). \textit{A simplified theory of kinematic waves in highway traffic, part II: Queueing at freeway bottlenecks}. Transportation Research Part B: Methodological. DOI: \texttt{10.1016/0191-2615(93)90039-d}.
+\bibitem{ref14} Gaete G., Myriam; C. González-Araya, Marcela; G. González-Ramírez, Rosa; Astudillo H., César (2017). \textit{A Dwell Time-based Container Positioning Decision Support System at a Port Terminal}. Proceedings of the 6th International Conference on Operations Research and Enterprise Systems. DOI: \texttt{10.5220/0006193001280139}.
+\bibitem{ref15} Maxemchuk, N. F. (1991). \textit{Problems Arising from Deflection Routing: Live-lock, Lockout, Congestion and Message Reassembly}. High-Capacity Local and Metropolitan Area Networks. DOI: \texttt{10.1007/978-3-642-76484-4\_12}.
+\bibitem{ref16} Lee, Hau L.; Padmanabhan, V.; Whang, Seungjin (1997). \textit{Information Distortion in a Supply Chain: The Bullwhip Effect}. Management Science. DOI: \texttt{10.1287/mnsc.43.4.546}.
+\bibitem{ref17} Carvalho, Vasco M.; Tahbaz-Salehi, Alireza (2019). \textit{Production Networks: A Primer}. Annual Review of Economics. DOI: \texttt{10.1146/annurev-economics-080218-030212}.
+\bibitem{ref18} Acemoglu, Daron; Carvalho, Vasco M.; Ozdaglar, Asuman E.; Tahbaz-Salehi, Alireza (2011). \textit{The Network Origins of Aggregate Fluctuations}. Crossref Record. DOI: \texttt{10.2139/ssrn.1947096}.
+\end{thebibliography}
+
+\end{document}

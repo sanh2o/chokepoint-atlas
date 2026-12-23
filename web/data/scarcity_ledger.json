@@ -1,0 +1,213 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-23",
+  "dimensions": [
+    "ais_transits",
+    "vessel_tonnage",
+    "commodity_hs6",
+    "queue_wait_duration",
+    "hydro_climate_forcing",
+    "freight_rate_insurance",
+    "inland_drayage_bypass",
+    "inventory_buffers"
+  ],
+  "modes": {
+    "maritime_chokepoints": {
+      "label": "Global Maritime Straits & Canals (28 PortWatch Chokepoints)",
+      "primary_sources": [
+        "IMF PortWatch Daily_Chokepoints_Data",
+        "IMF PortWatch Chokepoints DB",
+        "Open-Meteo ERA5"
+      ],
+      "scores": {
+        "ais_transits": {
+          "status": "available_high_res",
+          "tag": "MEASURED",
+          "note": "Daily AIS vessel counts by 5 cargo types (2019\u20132026)."
+        },
+        "vessel_tonnage": {
+          "status": "available_high_res",
+          "tag": "MEASURED",
+          "note": "Daily deadweight/cargo capacity metric-ton estimates from AIS ship-size registry."
+        },
+        "commodity_hs6": {
+          "status": "proxy_only",
+          "tag": "ESTIMATED",
+          "note": "Top-3 industry labels per chokepoint/port; no vessel-level HS-6 bill-of-lading manifest in open data."
+        },
+        "queue_wait_duration": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "PortWatch reports daily transits crossing gates, not per-vessel anchor wait hours or lock auction fees."
+        },
+        "hydro_climate_forcing": {
+          "status": "available_high_res",
+          "tag": "MEASURED",
+          "note": "Daily ERA5 reanalysis precipitation, temp, wind & gusts matched to chokepoint coordinates."
+        },
+        "freight_rate_insurance": {
+          "status": "restricted",
+          "tag": "MISSING_IDEAL",
+          "note": "Spot container rates (SCFI/FBX), Baltic Dry, and war-risk premiums are proprietary/paywalled."
+        },
+        "inland_drayage_bypass": {
+          "status": "proxy_only",
+          "tag": "ASSUMED",
+          "note": "Parallel pipeline/rail bypass capacity (e.g. Petroline, Habshan-Fujairah, Panama railway) modeled as scenario parameters."
+        },
+        "inventory_buffers": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Consignee safety-stock days and strategic reserve drawdowns are not published at corridor resolution."
+        }
+      }
+    },
+    "global_ports": {
+      "label": "Global Seaports (2,071 PortWatch Ports)",
+      "primary_sources": [
+        "IMF PortWatch Ports DB",
+        "World Bank WDI"
+      ],
+      "scores": {
+        "ais_transits": {
+          "status": "available_coarse",
+          "tag": "MEASURED",
+          "note": "Static multi-year aggregate vessel calls by class per port in Ports DB snapshot."
+        },
+        "vessel_tonnage": {
+          "status": "proxy_only",
+          "tag": "ESTIMATED",
+          "note": "Share of country maritime import/export volume; not full berth-level TEU series."
+        },
+        "commodity_hs6": {
+          "status": "proxy_only",
+          "tag": "ESTIMATED",
+          "note": "Top-3 industry categories per port; no HS-6 commodity flows."
+        },
+        "queue_wait_duration": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Port dwell / berth congestion hours not in open global snapshot."
+        },
+        "hydro_climate_forcing": {
+          "status": "available_high_res",
+          "tag": "MEASURED",
+          "note": "Available via Open-Meteo ERA5 for any port coordinate."
+        },
+        "freight_rate_insurance": {
+          "status": "restricted",
+          "tag": "MISSING_IDEAL",
+          "note": "Terminal handling charges (THC) and port tariff schedules vary privately by contract."
+        },
+        "inland_drayage_bypass": {
+          "status": "available_coarse",
+          "tag": "ESTIMATED",
+          "note": "World Bank LPI/LSCI capture national connectivity, not per-port rail spur capacity."
+        },
+        "inventory_buffers": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "On-dock container dwell / depot capacity unmeasured globally."
+        }
+      }
+    },
+    "inland_waterways": {
+      "label": "Inland Waterways (Rhine Kaub, Mississippi Memphis & St. Lawrence)",
+      "primary_sources": [
+        "PEGELONLINE WSV Germany (Kaub km 546.23)",
+        "USGS NWIS 07032000 (Mississippi at Memphis)",
+        "Open-Meteo ERA5 (Kaub, Basel & St. Lawrence Cornwall)"
+      ],
+      "scores": {
+        "ais_transits": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "No free live AIS barge-count series matched to Kaub or Memphis in open REST API."
+        },
+        "vessel_tonnage": {
+          "status": "proxy_only",
+          "tag": "ESTIMATED",
+          "note": "Modeled physically from vessel draft-depth load factor curve (Rhine) and published USACE low-water grounding thresholds (Mississippi Memphis)."
+        },
+        "commodity_hs6": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Destatis/USACE inland cargo breakdown is quarterly/aggregate, not daily by barge."
+        },
+        "queue_wait_duration": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Lighterage delays and lock waits unavailable in open real-time API."
+        },
+        "hydro_climate_forcing": {
+          "status": "available_high_res",
+          "tag": "MEASURED",
+          "note": "Official WSV gauge cm reading + USGS Memphis daily gage ft (2019\u20132026) + ERA5 precipitation/temperature at Kaub, Basel & St. Lawrence Cornwall."
+        },
+        "freight_rate_insurance": {
+          "status": "available_coarse",
+          "tag": "MEASURED",
+          "note": "US macro deep-sea PPI (FRED PCU483111483111) captured; Rhine spot low-water surcharges remain commercial."
+        },
+        "inland_drayage_bypass": {
+          "status": "proxy_only",
+          "tag": "ASSUMED",
+          "note": "Rail/road modal shift elasticity is bounded by finite bulk-rail wagon fleet."
+        },
+        "inventory_buffers": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Ruhr/Basel/Gulf industrial coal, grain, chemical & fuel stockpile days unavailable publicly."
+        }
+      }
+    },
+    "land_borders": {
+      "label": "North American Land Borders (US BTS US\u2013Canada & US\u2013Mexico)",
+      "primary_sources": [
+        "US BTS Border Crossing Entry Data (local parquet + Socrata keg4-3bc2)"
+      ],
+      "scores": {
+        "ais_transits": {
+          "status": "available_coarse",
+          "tag": "MEASURED",
+          "note": "Monthly observed truck and train crossing counts at every US land port of entry."
+        },
+        "vessel_tonnage": {
+          "status": "proxy_only",
+          "tag": "ESTIMATED",
+          "note": "Truck/train counts measured; trailer payload weight and cargo value require separate FAF5/BTS TransBorder joins."
+        },
+        "commodity_hs6": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Entry counts exclude HS-6 commodity mix and empty-vs-loaded share in the base crossing parquet."
+        },
+        "queue_wait_duration": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Monthly counts mask hourly CBP wait-time spikes; modeled via deterministic fluid-queue spillback physics."
+        },
+        "hydro_climate_forcing": {
+          "status": "available_high_res",
+          "tag": "MEASURED",
+          "note": "Daily ERA5 weather at Detroit/Ambassador Bridge benchmark node."
+        },
+        "freight_rate_insurance": {
+          "status": "restricted",
+          "tag": "MISSING_IDEAL",
+          "note": "Cross-border drayage spot rates and customs brokerage fees are private."
+        },
+        "inland_drayage_bypass": {
+          "status": "available_coarse",
+          "tag": "ESTIMATED",
+          "note": "Adjacent ports of entry observable in BTS geometry, though bridge/tunnel hazmat restrictions differ."
+        },
+        "inventory_buffers": {
+          "status": "missing",
+          "tag": "MISSING_IDEAL",
+          "note": "Automotive JIT buffer hours (often 4\u201324 h) are proprietary OEM metrics."
+        }
+      }
+    }
+  }
+}
